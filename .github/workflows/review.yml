@@ -1,0 +1,24 @@
+name: Review app suggestions
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: suggestion-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.event.issue.pull_request == null
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 review.py
+        env:
+          REVIEW_TOKEN: ${{ github.token }}
