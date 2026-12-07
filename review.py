@@ -27,7 +27,10 @@ def sections(body):
 def proposal(body):
     fields = sections(body)
     repo = parse_repo(fields.get('Official GitHub repository', ''))
-    release = urlsplit(fields.get('Stable release', '').strip())
+    try:
+        release = urlsplit(fields.get('Stable release', '').strip())
+    except ValueError:
+        return None
     path = release.path.lstrip('/')
     prefix = (repo or '') + '/releases/tag/'
     tag = unquote(path[len(prefix):])
