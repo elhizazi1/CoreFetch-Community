@@ -1,0 +1,34 @@
+name: Suggest a Shizuku app | اقتراح تطبيق
+description: Report a missing app to the CoreFetch review queue
+title: "[App] "
+body:
+  - type: input
+    id: repository
+    attributes:
+      label: Official GitHub repository
+      description: المستودع الرسمي العام على GitHub
+      placeholder: https://github.com/owner/project
+    validations:
+      required: true
+  - type: input
+    id: release
+    attributes:
+      label: Stable release
+      description: رابط إصدار مستقر من المستودع نفسه يحتوي على APK
+      placeholder: https://github.com/owner/project/releases/tag/v1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Shizuku usage
+      description: Explain how the app uses Shizuku. اشرح كيف يستخدم Shizuku وأرفق رابط توثيق أو شيفرة إن أمكن.
+    validations:
+      required: true
+  - type: checkboxes
+    id: duplicates
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked the store and open proposals for duplicates.
+          required: true
