@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ShizuCoreFetch support | دعم التطبيق
+    url: https://github.com/elhizazi1/ShizuCoreFetch/issues
+    about: Report app issues or ask for support there.
