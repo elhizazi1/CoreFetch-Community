@@ -17,3 +17,18 @@
 للمشرف: بعد مراجعة الناشر ودليل استعمال Shizuku، يكتب مالك المستودع تعليقاً بالصيغة `/approve https://github.com/OWNER/REPO`. إذا كان التطبيق مكرراً، أضف رابط الاقتراح أو الإدراج الأصلي ثم أغلق الطلب. لا تنشر بيانات شخصية أو مفاتيح وصول أو روابط APK غير رسمية.
 
 بوت الفهرس يبقى خاصاً؛ يستورد المستودعات الموافق عليها فقط، ويطبّق فحوصات APK والتوقيع ودعم Shizuku كالمعتاد.
+
+
+## مصادر الاقتراح المدعومة
+
+أرسل رابطًا عامًا واحدًا لكل تطبيق:
+
+| المصدر | شكل الرابط | بعد الموافقة |
+| --- | --- | --- |
+| GitHub | `https://github.com/OWNER/REPO` مع رابط إصدار مستقر | فحص عادي للـ APK والتوقيع واستخدام Shizuku. |
+| GitLab | `https://gitlab.com/GROUP/PROJECT` | يُنزَّل ملف APK من الإصدار ويُتحقق من توقيعه ويُفحص. |
+| F-Droid | `https://f-droid.org/packages/PACKAGE/` | يُدرج من فهرس F-Droid الموقّع بعد فحص الـ APK. على المالك تحديد نوع الاعتماد. |
+| IzzyOnDroid | `https://apt.izzysoft.de/fdroid/index/apk/PACKAGE` | مثل F-Droid من فهرس IzzyOnDroid الموقّع. |
+| Google Play | `https://play.google.com/store/apps/details?id=PACKAGE` | بطاقة رابط فقط بلا تنزيل APK. على المالك تحديد نوع الاعتماد. |
+
+مع F-Droid وIzzyOnDroid وGoogle Play يكتب المالك نوع الاعتماد في الموافقة: `/approve الرابط mandatory` (أو `optional` أو `secondary`). ويصح أيضًا تعليق منفصل `/role optional`. مع GitHub وGitLab الدور اختياري: بدونه يقرر الفاحص، وإن لم يستطع التأكيد يظهر التطبيق "غير مؤكد" مع زر التنزيل.

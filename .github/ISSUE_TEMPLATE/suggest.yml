@@ -5,8 +5,9 @@ body:
   - type: input
     id: repository
     attributes:
-      label: Official GitHub repository
-      description: المستودع الرسمي العام على GitHub
+      label: App source link
+      description: |
+        رابط عام واحد للتطبيق. One public link, any of: GitHub, GitLab, F-Droid, IzzyOnDroid, Google Play.
       placeholder: https://github.com/owner/project
     validations:
       required: true
@@ -14,10 +15,10 @@ body:
     id: release
     attributes:
       label: Stable release
-      description: رابط إصدار مستقر من المستودع نفسه يحتوي على APK
+      description: GitHub فقط: رابط إصدار مستقر يحتوي على APK. GitHub only - a stable release with an APK. Leave empty for the other sources.
       placeholder: https://github.com/owner/project/releases/tag/v1.0.0
     validations:
-      required: true
+      required: false
   - type: textarea
     id: evidence
     attributes:
